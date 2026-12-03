@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Mureka-Synth: Reference-conditioned singing and instrument synthesis with MIDI or continuous F0 control.">
+  <title>Mureka-Synth · Singing Voices & Instruments</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/site.css?v=17">
+  <script src="assets/ablation.js?v=5" defer></script>
+  <script src="assets/site.js?v=23" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="wordmark" href="#top" aria-label="Mureka-Synth"><img src="assets/mureka-mark.png" width="53" height="18" alt=""><span>Mureka<span class="wordmark-light">-Synth</span></span></a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero hero-authors-open container" id="top" aria-labelledby="project-title">
+      <h1 id="project-title">Mureka<span>-Synth</span></h1>
+      <p class="paper-title" data-i18n="title">Unified Zero-Shot Synthesis of<br>Singing Voices and Instruments</p>
+      <div class="authors-block authors-v1" aria-label="Authors and affiliations">
+        <p class="author-list" id="author-names"><span class="author-item">Yijin Xing<sup class="author-mark">‡</sup></span><span class="author-sep">,</span> <span class="author-item">Jianyi Chen<sup class="author-mark">‡</sup></span><span class="author-sep">,</span> <span class="author-item">Changhao Jiang<sup class="author-mark">‡</sup></span><span class="author-sep">,</span> <span class="author-item">Heyang Xue<sup class="author-mark">‡</sup></span><span class="author-sep">,</span> <span class="author-item">Fuqiang Jiang</span><span class="author-sep">,</span> <span class="author-item">Hangyu Liu</span><span class="author-sep">,</span> <span class="author-item">Yi Peng</span><span class="author-sep">,</span> <span class="author-item">Bo Zhu</span><span class="author-sep">,</span> <span class="author-item">Jiuxin Lin</span><span class="author-sep">,</span> <span class="author-item">Weiya You</span><span class="author-sep">,</span> <span class="author-item">Tianfan Xu</span><span class="author-sep">,</span> <span class="author-item">Yixiao Zhang</span><span class="author-sep">,</span> <span class="author-item">Haolin Chen</span><span class="author-sep">,</span> <span class="author-item">Dehu Li</span><span class="author-sep">,</span> <span class="author-item">Yu Han</span><span class="author-sep">,</span> <span class="author-item">Weilin Zhou</span><span class="author-sep">,</span> <span class="author-item">Jing Dai</span><span class="author-sep">,</span> <span class="author-item">Yu-Hua Chen</span><span class="author-sep">,</span> <span class="author-item">Hanyu Chen</span><span class="author-sep">,</span> <span class="author-item">Tong Feng</span><span class="author-sep">,</span> <span class="author-item">Xi Cheng</span><span class="author-sep">,</span> <span class="author-item">Qi Cui</span><span class="author-sep">,</span> <span class="author-item">Yinliang Qiu</span><span class="author-sep">,</span> <span class="author-item">Jianyu Chen</span><span class="author-sep">,</span> <span class="author-item">Jiahao Liu</span><span class="author-sep">,</span> <span class="author-item">Chao Yang</span><span class="author-sep">,</span> <span class="author-item">Zhenyuan Guo</span><span class="author-sep">,</span> <span class="author-item">Liuwei Wei</span><span class="author-sep">,</span> <span class="author-item">Shuai Yuan</span><span class="author-sep">,</span> <span class="author-item">Chien-Hung Liu</span><span class="author-sep">,</span> <span class="author-item">Max W. Y. Lam<sup class="author-mark">†</sup></span><span class="author-sep">,</span> <span class="author-item">Guibin Chen</span><span class="author-sep">,</span> <span class="author-item">Yahui Zhou</span></p>
+        <div class="authors-meta">
+          <a class="affiliation-link" href="https://mureka.ai/" target="_blank" rel="noopener noreferrer">Mureka AI <span aria-hidden="true">↗</span></a>
+          <span class="meta-dot" aria-hidden="true">·</span>
+          <span class="contrib-note"><sup>‡</sup> Equal contribution &nbsp;·&nbsp; <sup>†</sup> Corresponding author</span>
+        </div>
+      </div>
+      <div class="resource-links" id="resource-links" aria-label="Project resources"></div>
+    </section>
+
+    <nav class="section-nav" aria-label="Sections"><div class="container nav-inner">
+      <a href="#abstract" data-i18n="navAbstract">Abstract</a><a href="#midi" data-i18n="navMidi">MIDI → Singing</a><a href="#f0" data-i18n="navF0">F0 → Singing</a><a href="#instruments" data-i18n="navInstruments">Instruments</a><a href="#ablation" data-i18n="navAblation">Ablation</a>
+    </div></nav>
+
+    <div class="container content">
+      <section class="overview" id="abstract" aria-labelledby="abstract-title">
+        <div class="overview-intro abstract-block">
+          <h2 id="abstract-title" data-i18n="abstractTitle">Abstract</h2>
+          <p class="abstract-text">Score-driven neural synthesizers for singing voices and solo instruments have evolved as separate, single-domain pipelines. Unifying both domains in one zero-shot model requires exact score adherence alongside expressive timbre cloning from short, multi-register references. We present Mureka-Synth, a 1B-parameter Diffusion Transformer (DiT) trained with conditional flow matching over continuous variational autoencoder (VAE) latents in two switchable pitch modes, discrete MIDI notes and continuous fundamental frequency (F0) contours. Sharing one acoustic latent space and F0 interface across singing, speech, and instruments enables an all-in-one studio workflow: musicians can play a keyboard or solo instrument directly into expressive singing without manual MIDI authoring, hum a melody into a solo instrument track, or perform speech-to-singing and voice conversion. Three methodological advances drive its fidelity and speed: SingerDINO preserves cross-register vocal identity via unordered multi-slot self-distillation, Joint Latent Fine-Tuning (JLFT) co-adapts the VAE and DiT on curated post-training data with equal weighting of acoustic flow-matching and posterior entropy gradient terms, and projected distribution matching orthogonal to the sample-wise prediction residual with dual latent-waveform critics distills 20-step sampling into two-step Mureka-Synth (Distilled). Mureka-Synth achieves state-of-the-art performance across both domains in blind human listening. On 92 full-length bilingual zero-shot songs (24 listeners), it reaches 4.05 timbre similarity, 4.21 audio quality, and 4.14 overall listening mean opinion score (MOS) against SoulX-Singer (3.17, 3.54, and 3.45) and commercial non-zero-shot ACE Studio (4.02 audio quality and 3.97 overall), with 5.51% English word error rate and 1.74% Mandarin syllable error rate. On 60 unseen monophonic instrument clips (13 listeners), it achieves 4.39, 4.35, and 4.29 MOS against TokenSynth (3.23, 3.52, and 3.47), with 100.0% timbre consistency. In two-step mode, Mureka-Synth (Distilled) cuts single-GPU real-time factor by 11.9× (to 0.0282, and 0.0097 on 30 s clips) while raising predicted singing MOS (SingMOS) from 4.2431 to 4.3152. Human panels cover Mandarin and English singing and monophonic instruments, whereas Japanese singing, speech-to-singing, two-pass controls, and Mureka-Synth (Distilled) are evaluated objectively.</p>
+        </div>
+      </section>
+
+      <section class="video-section" aria-label="Demonstration video">
+        <figure class="video-figure">
+          <div class="video-frame"><video id="mv-player" controls playsinline preload="metadata" width="1280" height="720" poster="media/mureka-synth-mv-poster.jpg" aria-label="Mureka-Synth demonstration video"><source src="media/mureka-synth-mv.mp4" type="video/mp4"></video></div>
+        </figure>
+      </section>
+
+      <section class="overview">
+        <figure class="method-figure">
+          <div class="figure-toolbar"><span data-i18n="methodTitle">Conditioning modes</span><div class="mode-switch" aria-label="Conditioning mode"><button type="button" data-mode="midi" aria-pressed="true" data-i18n="midiMode">MIDI mode</button><button type="button" data-mode="f0" aria-pressed="false" data-i18n="f0Mode">F0 mode</button></div></div>
+          <div class="method-flow">
+            <div class="method-inputs"><div class="input-node"><span class="node-label" data-i18n="timbreInput">TIMBRE</span><strong data-i18n="referenceAudio">Reference audio</strong></div><span class="plus" aria-hidden="true">+</span><div class="input-node content-node"><span class="node-label" data-i18n="melodyInput">MELODY</span><strong id="condition-label">MIDI score</strong><small id="condition-detail">Notes and timing · lyrics for singing</small></div></div>
+            <span class="flow-arrow" aria-hidden="true">→</span><div class="model-node"><img src="assets/mureka-mark.png" width="64" height="21" alt=""><strong>Mureka-Synth</strong><span data-i18n="sharedModel">Shared Diffusion Transformer</span></div><span class="flow-arrow" aria-hidden="true">→</span><div class="output-node"><span class="node-label" data-i18n="outputLabel">OUTPUT</span><strong data-i18n="voicesInstruments">Singing voices<br> & instruments</strong></div>
+          </div>
+        </figure>
+      </section>
+
+      <div id="showcases"><p class="loading" data-i18n="loading">Loading showcase sections…</p></div>
+      <div id="ablation-host"></div>
+      <noscript><p>This page needs JavaScript to display its listening tables. Enable JavaScript and reload.</p></noscript>
+    </div>
+  </main>
+  <footer class="container footer"><div><strong>Mureka-Synth</strong></div><a href="#top" data-i18n="backTop">Back to top ↑</a></footer>
+  <div class="sr-only" role="status" id="player-status" aria-live="polite"></div>
+</body>
+</html>
